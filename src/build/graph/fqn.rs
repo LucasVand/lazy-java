@@ -40,17 +40,33 @@ pub(super) fn extract_fqn_dependencies(
         }
 
         let segments: Vec<&str> = mat.as_str().split('.').collect();
-        for (index, segment) in segments.iter().enumerate().skip(1) {
-            if segment
-                .chars()
-                .next()
-                .is_some_and(|c| c.is_ascii_uppercase())
-            {
-                let dependency = Package::from_string(segments[..=index].join("."), false);
-                if !is_covered_by_import(&dependency, imports) {
-                    dependencies.insert(dependency);
-                }
-                break;
+        let first_uppercase = segments
+            .iter()
+            .enumerate()
+            .skip(1)
+            .find_map(|(index, segment)| {
+                segment
+                    .chars()
+                    .next()
+                    .is_some_and(|c| c.is_ascii_uppercase())
+                    .then_some(index)
+            });
+
+        let mut insert_prefix = |index: usize| {
+            let dependency = Package::from_string(segments[..=index].join("."), false);
+            if !is_covered_by_import(&dependency, imports) {
+                dependencies.insert(dependency);
+            }
+        };
+
+        if let Some(index) = first_uppercase {
+            insert_prefix(index);
+        } else {
+            // Fully lowercase chains can still name packages and classes
+            // (Java allows lowercase class names). Add every prefix and let
+            // graph resolution match it against actual project packages.
+            for index in 1..segments.len() {
+                insert_prefix(index);
             }
         }
     }

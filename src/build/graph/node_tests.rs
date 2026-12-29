@@ -45,9 +45,12 @@ fn ignores_import_package_comments_and_literals() {
 }
 
 #[test]
-fn ignores_lowercase_method_chains() {
+fn extracts_lowercase_fully_qualified_chains() {
     let deps = fqn_names("class X { void f() { foo.bar.baz(); } }");
-    assert!(deps.is_empty());
+    assert_eq!(
+        deps,
+        HashSet::from(["foo.bar".to_string(), "foo.bar.baz".to_string()])
+    );
 }
 
 #[test]
