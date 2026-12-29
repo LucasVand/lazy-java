@@ -53,6 +53,15 @@ impl Package {
         c
     }
 
+    pub fn starts_with(&self, prefix: &Self) -> bool {
+        self.path.len() >= prefix.path.len()
+            && self
+                .path
+                .iter()
+                .zip(prefix.path.iter())
+                .all(|(segment, prefix_segment)| segment == prefix_segment)
+    }
+
     pub fn is_static(&self) -> bool {
         self.is_static
     }

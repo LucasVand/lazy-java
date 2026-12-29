@@ -10,6 +10,8 @@ use globset::GlobSet;
 
 use crate::{IMPORT_REGEX, PACKAGE_REGEX, build::graph::package::Package, utils::fs};
 
+use super::fqn::extract_fqn_dependencies;
+
 #[derive(Debug)]
 pub struct NodeFile {
     pub name: String,
@@ -100,7 +102,7 @@ impl Node {
                 ""
             };
 
-            let dependencies: HashSet<Package> = IMPORT_REGEX
+            let mut dependencies: HashSet<Package> = IMPORT_REGEX
                 .captures_iter(&contents)
                 .filter_map(|cap| {
                     if let Some(import) = cap.name("import") {
@@ -113,8 +115,12 @@ impl Node {
                 })
                 .collect();
 
+            let fqn_dependencies = extract_fqn_dependencies(&contents, &dependencies);
+            dependencies.extend(fqn_dependencies);
+
             let mut package = Package::from_string(package_str, false);
             package.push(stem.to_string_lossy());
+            dependencies.remove(&package);
 
             let name = file_name.to_string_lossy().to_string();
 
