@@ -102,7 +102,7 @@ impl Node {
                 ""
             };
 
-            let imports: HashSet<Package> = IMPORT_REGEX
+            let mut dependencies: HashSet<Package> = IMPORT_REGEX
                 .captures_iter(&contents)
                 .filter_map(|cap| {
                     if let Some(import) = cap.name("import") {
@@ -115,8 +115,8 @@ impl Node {
                 })
                 .collect();
 
-            let mut dependencies = imports.clone();
-            dependencies.extend(extract_fqn_dependencies(&contents, &imports));
+            let fqn_dependencies = extract_fqn_dependencies(&contents, &dependencies);
+            dependencies.extend(fqn_dependencies);
 
             let mut package = Package::from_string(package_str, false);
             package.push(stem.to_string_lossy());
