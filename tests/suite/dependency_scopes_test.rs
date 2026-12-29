@@ -1,7 +1,7 @@
-use predicates::prelude::predicate;
 use predicates::prelude::PredicateBooleanExt;
+use predicates::prelude::predicate;
 
-use crate::support::{build_lib_jar, jdk_tool, lazy_java, sanitize_toml, Project};
+use crate::support::{Project, build_lib_jar, jdk_tool, lazy_java, sanitize_toml};
 
 fn jar_entries(jar: &std::path::Path) -> Result<String, Box<dyn std::error::Error>> {
     let out = jdk_tool("jar")
@@ -15,8 +15,8 @@ fn jar_entries(jar: &std::path::Path) -> Result<String, Box<dyn std::error::Erro
 /// (the project compiles against it) but absent from the runtime classpath (the
 /// compiled `Main` fails with `NoClassDefFoundError` when the JVM loads it).
 #[test]
-fn provided_scoped_dependency_missing_from_runtime_classpath(
-) -> Result<(), Box<dyn std::error::Error>> {
+fn provided_scoped_dependency_missing_from_runtime_classpath()
+-> Result<(), Box<dyn std::error::Error>> {
     let p = Project::from_fixture("scope-dependency")?;
     let dest = &p.dir;
     build_lib_jar(dest, "scopelib.jar")?;
@@ -49,10 +49,7 @@ fn provided_scoped_dependency_missing_from_runtime_classpath(
         .success()
         .stderr(predicate::str::contains("NoClassDefFoundError"));
 
-    let lock = sanitize_toml(
-        &std::fs::read_to_string(dest.join("lazy-java.lock"))?,
-        dest,
-    );
+    let lock = sanitize_toml(&std::fs::read_to_string(dest.join("lazy-java.lock"))?, dest);
     insta::assert_snapshot!("provided_scope_lock", lock);
 
     Ok(())
@@ -61,8 +58,8 @@ fn provided_scoped_dependency_missing_from_runtime_classpath(
 /// A `scope = "runtime"` dependency must NOT be on the compile classpath: a
 /// source file that references the dependency's classes fails to compile.
 #[test]
-fn runtime_scoped_dependency_not_available_at_compile_time(
-) -> Result<(), Box<dyn std::error::Error>> {
+fn runtime_scoped_dependency_not_available_at_compile_time()
+-> Result<(), Box<dyn std::error::Error>> {
     let p = Project::from_fixture("scope-dependency")?;
     let dest = &p.dir;
     build_lib_jar(dest, "scopelib.jar")?;
@@ -80,10 +77,7 @@ fn runtime_scoped_dependency_not_available_at_compile_time(
         .failure()
         .stderr(predicate::str::contains("does not exist"));
 
-    let lock = sanitize_toml(
-        &std::fs::read_to_string(dest.join("lazy-java.lock"))?,
-        dest,
-    );
+    let lock = sanitize_toml(&std::fs::read_to_string(dest.join("lazy-java.lock"))?, dest);
     insta::assert_snapshot!("runtime_scope_lock", lock);
 
     Ok(())
@@ -137,12 +131,24 @@ fn provided_scoped_dependency_excluded_from_jars() -> Result<(), Box<dyn std::er
     let p = Project::from_fixture("with-dependency")?;
     let dest = &p.dir;
     lazy_java(dest)?
-        .args(["add", "org.apache.commons", "commons-lang3", "3.12.0", "provided"])
+        .args([
+            "add",
+            "org.apache.commons",
+            "commons-lang3",
+            "3.12.0",
+            "provided",
+        ])
         .assert()
         .success();
 
     lazy_java(dest)?
-        .args(["add", "org.apache.commons", "commons-collections4", "4.4", "compile"])
+        .args([
+            "add",
+            "org.apache.commons",
+            "commons-collections4",
+            "4.4",
+            "compile",
+        ])
         .assert()
         .success();
 
@@ -197,14 +203,20 @@ fn provided_scoped_dependency_excluded_from_jars() -> Result<(), Box<dyn std::er
 /// The `add` command's scope argument must persist into both `lazy-java.toml`
 /// and the lock file's root package so `generate pom` can emit it.
 #[test]
-fn added_remote_dependency_scope_persists_to_config_and_lock(
-) -> Result<(), Box<dyn std::error::Error>> {
+fn added_remote_dependency_scope_persists_to_config_and_lock()
+-> Result<(), Box<dyn std::error::Error>> {
     let p = Project::from_fixture("scope-dependency")?;
     let dest = &p.dir;
     build_lib_jar(dest, "scopelib.jar")?;
 
     lazy_java(dest)?
-        .args(["add", "org.apache.commons", "commons-lang3", "3.12.0", "runtime"])
+        .args([
+            "add",
+            "org.apache.commons",
+            "commons-lang3",
+            "3.12.0",
+            "runtime",
+        ])
         .assert()
         .success();
 
@@ -230,7 +242,13 @@ fn editing_scope_in_config_refreshes_lock() -> Result<(), Box<dyn std::error::Er
     let p = Project::from_fixture("with-dependency")?;
     let dest = &p.dir;
     lazy_java(dest)?
-        .args(["add", "org.apache.commons", "commons-lang3", "3.12.0", "provided"])
+        .args([
+            "add",
+            "org.apache.commons",
+            "commons-lang3",
+            "3.12.0",
+            "provided",
+        ])
         .assert()
         .success();
 

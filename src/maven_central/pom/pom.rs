@@ -1,8 +1,8 @@
 use std::collections::HashMap;
 
+use lazyjava_toml_edit_derive::TomlEdit;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use strum::{AsRefStr, EnumString};
-use lazyjava_toml_edit_derive::TomlEdit;
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(rename = "project")]

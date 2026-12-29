@@ -1,7 +1,7 @@
-use predicates::prelude::predicate;
 use predicates::prelude::PredicateBooleanExt;
+use predicates::prelude::predicate;
 
-use crate::support::{lazy_java, Project};
+use crate::support::{Project, lazy_java};
 
 #[test]
 fn build_excludes_configured_java_files() -> Result<(), Box<dyn std::error::Error>> {
@@ -16,7 +16,11 @@ fn build_excludes_configured_java_files() -> Result<(), Box<dyn std::error::Erro
         "Main.class should exist after build"
     );
     assert!(
-        !dest.join("target").join("bin").join("Broken.class").exists(),
+        !dest
+            .join("target")
+            .join("bin")
+            .join("Broken.class")
+            .exists(),
         "Broken.class should not exist because src/Broken.java is excluded"
     );
 

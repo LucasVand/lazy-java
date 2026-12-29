@@ -1,5 +1,5 @@
-use thiserror::Error;
 use lazyjava_toml_edit_derive::TomlError;
+use thiserror::Error;
 
 use crate::utils::{Diagnostic, DiagnosticProvider, IOError, XmlDeserializeError};
 

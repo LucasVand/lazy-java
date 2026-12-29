@@ -1,6 +1,6 @@
 use predicates::prelude::predicate;
 
-use crate::support::{lazy_java, normalize_output, run, Project};
+use crate::support::{Project, lazy_java, normalize_output, run};
 
 #[test]
 fn wildcard_import_expands_to_all_files_in_package() -> Result<(), Box<dyn std::error::Error>> {

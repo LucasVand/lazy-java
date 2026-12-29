@@ -1,4 +1,4 @@
-use crate::support::{normalize_output, run, Project};
+use crate::support::{Project, normalize_output, run};
 
 #[test]
 fn group44_full_build_graph_and_incremental_snapshots() -> Result<(), Box<dyn std::error::Error>> {

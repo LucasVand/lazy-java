@@ -99,28 +99,23 @@ fn create_pom(ctx: &Context) -> Result<MavenPom, GenerateError> {
             classifier: None,
             system_path: None,
         })
-        .chain(
-            lockfile
-                .local_packages
-                .into_iter()
-                .map(|local_d| {
-                    let path = if local_d.path.is_relative() {
-                        PathBuf::from("${project.basedir}").join(&local_d.path)
-                    } else {
-                        local_d.path.clone()
-                    };
-                    Dependency {
-                        group_id: format!("local-{}-group", local_d.name),
-                        artifact_id: format!("local-{}-artifact", local_d.name),
-                        version: None,
-                        scope: Scope::System,
-                        optional: false,
-                        dependency_type: local_d.packaging,
-                        classifier: None,
-                        system_path: Some(path.to_string_lossy().to_string()),
-                    }
-                }),
-        )
+        .chain(lockfile.local_packages.into_iter().map(|local_d| {
+            let path = if local_d.path.is_relative() {
+                PathBuf::from("${project.basedir}").join(&local_d.path)
+            } else {
+                local_d.path.clone()
+            };
+            Dependency {
+                group_id: format!("local-{}-group", local_d.name),
+                artifact_id: format!("local-{}-artifact", local_d.name),
+                version: None,
+                scope: Scope::System,
+                optional: false,
+                dependency_type: local_d.packaging,
+                classifier: None,
+                system_path: Some(path.to_string_lossy().to_string()),
+            }
+        }))
         .collect();
     dependencies.sort_by(|a, b| {
         a.group_id

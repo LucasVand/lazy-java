@@ -2,10 +2,10 @@
 // (https://github.com/luca-iachini/toml-edit-derive), licensed under
 // MIT OR Apache-2.0. See LICENSE-MIT and LICENSE-APACHE. Modified for lazy-java.
 
+pub use lazyjava_toml_edit_derive_macro::TomlEdit;
 pub use toml_edit::{
     Array, ArrayOfTables, DocumentMut, InlineTable, Item, Table, TableLike, TomlError, Value,
 };
-pub use lazyjava_toml_edit_derive_macro::TomlEdit;
 
 /// Build an `Item::Value(Value::InlineTable(...))` by inserting each entry from `iter`.
 /// Panics if any value is not an `Item::Value(...)` (inline tables only support scalar values).

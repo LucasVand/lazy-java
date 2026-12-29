@@ -1,4 +1,4 @@
-use crate::support::{lazy_java, sanitize_toml, Project};
+use crate::support::{Project, lazy_java, sanitize_toml};
 
 #[test]
 fn import_pom_creates_lazy_java_toml() -> Result<(), Box<dyn std::error::Error>> {

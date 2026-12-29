@@ -1,8 +1,8 @@
 use crate::utils::ContextError;
 use std::io;
 
-use thiserror::Error;
 use lazyjava_toml_edit_derive::TomlError;
+use thiserror::Error;
 
 use crate::utils::{Diagnostic, DiagnosticProvider};
 use crate::{

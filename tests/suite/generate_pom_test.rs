@@ -1,4 +1,4 @@
-use crate::support::{lazy_java, Project};
+use crate::support::{Project, lazy_java};
 
 #[test]
 fn generate_pom_includes_deps_and_annotation_processors() -> Result<(), Box<dyn std::error::Error>>
@@ -31,7 +31,10 @@ fn generate_pom_includes_deps_and_annotation_processors() -> Result<(), Box<dyn 
         "lock file should exist after add"
     );
 
-    lazy_java(dest)?.args(["generate", "pom"]).assert().success();
+    lazy_java(dest)?
+        .args(["generate", "pom"])
+        .assert()
+        .success();
 
     let pom_path = dest.join("pom.xml");
     assert!(pom_path.exists(), "pom.xml should exist");

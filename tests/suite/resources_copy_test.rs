@@ -1,6 +1,6 @@
 use predicates::prelude::predicate;
 
-use crate::support::{lazy_java, Project};
+use crate::support::{Project, lazy_java};
 
 #[test]
 fn build_copies_resources_to_bin_and_run_reads_them() -> Result<(), Box<dyn std::error::Error>> {
