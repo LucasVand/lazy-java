@@ -127,10 +127,10 @@ pub fn build_lib_jar(dest: &Path, jar_name: &str) -> Result<(), Box<dyn std::err
     let meta_inf = lib_src.join("META-INF");
     if meta_inf.is_dir() {
         fs_extra::dir::copy(
-        &meta_inf,
-        &classes,
-        &fs_extra::dir::CopyOptions::new().overwrite(true),
-    )?;
+            &meta_inf,
+            &classes,
+            &fs_extra::dir::CopyOptions::new().overwrite(true),
+        )?;
     }
 
     let jar = dest.join("lib").join(jar_name);
@@ -235,8 +235,7 @@ path = "/var/folders/abc/T/proj/lib/scopelib.jar"
 path = 'C:\Users\foo\AppData\Local\Temp\proj\lib\scopelib.jar'
 annotations = []
 "#;
-        let normalized =
-            sanitize_toml(input, Path::new(r"C:\Users\foo\AppData\Local\Temp\proj"));
+        let normalized = sanitize_toml(input, Path::new(r"C:\Users\foo\AppData\Local\Temp\proj"));
         assert!(normalized.contains(r#"path = "<ROOT>/lib/scopelib.jar""#));
     }
 

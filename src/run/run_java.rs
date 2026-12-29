@@ -12,9 +12,7 @@ use crate::{
     lazy_java_error::LazyJavaError,
     run::{RunError, execute::execute_java, interactive_run::interactive_find_main},
     utils::{
-        GlobalContext, IOError,
-        jdk_version::warn_runtime_mismatch,
-        processes::java_tool_command,
+        GlobalContext, IOError, jdk_version::warn_runtime_mismatch, processes::java_tool_command,
     },
 };
 

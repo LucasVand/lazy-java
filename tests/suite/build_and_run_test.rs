@@ -1,6 +1,6 @@
 use predicates::prelude::predicate;
 
-use crate::support::{lazy_java, Project};
+use crate::support::{Project, lazy_java};
 
 #[test]
 fn build_and_run_produces_expected_output() -> Result<(), Box<dyn std::error::Error>> {

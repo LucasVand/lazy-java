@@ -1,7 +1,7 @@
 use predicates::prelude::predicate;
 use std::process::Command as StdCommand;
 
-use crate::support::{lazy_java, Project};
+use crate::support::{Project, lazy_java};
 
 #[test]
 fn build_jar_creates_executable_jar() -> Result<(), Box<dyn std::error::Error>> {

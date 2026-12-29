@@ -1,2 +1,4 @@
 /target
 /test_filesystem/project/lib/*
+
+.DS_Store

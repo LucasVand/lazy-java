@@ -1,6 +1,6 @@
 use predicates::prelude::{PredicateBooleanExt, predicate};
 
-use crate::support::{build_lib_jar, lazy_java, sanitize_toml, Project};
+use crate::support::{Project, build_lib_jar, lazy_java, sanitize_toml};
 
 #[test]
 fn local_lib_jar_is_required_at_runtime() -> Result<(), Box<dyn std::error::Error>> {
@@ -32,7 +32,11 @@ fn local_lib_jar_is_required_at_runtime() -> Result<(), Box<dyn std::error::Erro
         "GeneratedHello.java should be produced by the local jar's processor"
     );
     assert!(
-        dest.join("target").join("bin").join("app").join("Main.class").exists(),
+        dest.join("target")
+            .join("bin")
+            .join("app")
+            .join("Main.class")
+            .exists(),
         "Main.class should exist after build"
     );
 
@@ -52,9 +56,15 @@ fn local_lib_jar_is_required_at_runtime() -> Result<(), Box<dyn std::error::Erro
         .stdout(predicate::str::contains("full build").not());
 
     // Changing the local jar's contents forces a full rebuild.
-    let greet = dest.join("lib-src").join("runtime").join("RuntimeHelper.java");
+    let greet = dest
+        .join("lib-src")
+        .join("runtime")
+        .join("RuntimeHelper.java");
     let original_greet = std::fs::read_to_string(&greet)?;
-    std::fs::write(&greet, original_greet.replace("hello-from-lib-annotations", "hello-2"))?;
+    std::fs::write(
+        &greet,
+        original_greet.replace("hello-from-lib-annotations", "hello-2"),
+    )?;
     build_lib_jar(dest, "myannot.jar")?;
 
     lazy_java(dest)?
