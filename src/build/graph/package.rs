@@ -62,6 +62,10 @@ impl Package {
                 .all(|(segment, prefix_segment)| segment == prefix_segment)
     }
 
+    pub fn same_path(&self, other: &Self) -> bool {
+        self.path == other.path
+    }
+
     pub fn is_static(&self) -> bool {
         self.is_static
     }
@@ -143,5 +147,13 @@ mod tests {
     fn empty_package_does_not_match_non_empty() {
         assert!(!pkg("").includes(&pkg("com")));
         assert!(!pkg("com").includes(&pkg("")));
+    }
+
+    #[test]
+    fn same_path_ignores_static_flag() {
+        let plain = pkg("com.example.Util");
+        let static_import = Package::from_string("com.example.Util", true);
+        assert!(plain.same_path(&static_import));
+        assert!(!plain.same_path(&pkg("com.example.Other")));
     }
 }

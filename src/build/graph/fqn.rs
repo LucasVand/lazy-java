@@ -75,13 +75,9 @@ pub(super) fn extract_fqn_dependencies(
 
 fn is_covered_by_import(dependency: &Package, imports: &HashSet<Package>) -> bool {
     imports.iter().any(|import| {
-        let mut import_path = import.clone();
-        if import_path.is_static() {
-            import_path.remove_static();
-        }
-        import_path == *dependency
-            || (import_path.is_wildcard() && import_path.includes(dependency))
-            || import_path.starts_with(dependency)
+        import.same_path(dependency)
+            || (import.is_wildcard() && import.includes(dependency))
+            || import.starts_with(dependency)
     })
 }
 
