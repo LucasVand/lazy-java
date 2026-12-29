@@ -3,7 +3,7 @@ members = ["crates/lazyjava-decompose", "crates/lazyjava-toml-edit-derive", "cra
 
 [package]
 name = "lazy-java"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 
 authors = ["lucasvanderwielen@icloud.com"]
@@ -33,11 +33,11 @@ toml = "1.1.2"
 parking_lot = "0.12.5"
 strum = { version = "0.28.0", features = ["derive"] }
 toml_edit = { version = "0.25", features = ["serde"] }
-lazyjava-decompose = { path = "crates/lazyjava-decompose", version = "0.1.0" }
+lazyjava-decompose = { path = "crates/lazyjava-decompose", version = "0.1.1" }
 globset = "0.4.18"
 walkdir = "2.5.0"
 zip = "8.6.0"
-lazyjava-toml-edit-derive = { path = "crates/lazyjava-toml-edit-derive", version = "0.1.0" }
+lazyjava-toml-edit-derive = { path = "crates/lazyjava-toml-edit-derive", version = "0.1.1" }
 same-file = "1.0.6"
 
 [dev-dependencies]

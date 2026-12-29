@@ -1178,7 +1178,7 @@ dependencies = [
 
 [[package]]
 name = "lazy-java"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -1213,7 +1213,7 @@ dependencies = [
 
 [[package]]
 name = "lazyjava-decompose"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1222,7 +1222,7 @@ dependencies = [
 
 [[package]]
 name = "lazyjava-toml-edit-derive"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "lazyjava-toml-edit-derive-macro",
  "toml_edit",
@@ -1230,7 +1230,7 @@ dependencies = [
 
 [[package]]
 name = "lazyjava-toml-edit-derive-macro"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "proc-macro2",
  "quote",
