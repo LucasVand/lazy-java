@@ -2,7 +2,7 @@ use crate::utils::ContextError;
 use std::io;
 
 use thiserror::Error;
-use toml_edit_derive::TomlError;
+use lazyjava_toml_edit_derive::TomlError;
 
 use crate::utils::{Diagnostic, DiagnosticProvider};
 use crate::{

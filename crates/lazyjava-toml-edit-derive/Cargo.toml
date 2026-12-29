@@ -1,0 +1,15 @@
+[package]
+name = "lazyjava-toml-edit-derive"
+version = "0.1.0"
+edition = "2024"
+
+authors = ["Luca Iachini", "lucasvanderwielen@icloud.com"]
+description = "Typed read/write access to toml_edit documents via a derive macro, preserving comments and formatting (modified fork)"
+repository = "https://github.com/LucasVand/lazy-java"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["toml", "toml_edit", "derive", "macro", "config"]
+
+[dependencies]
+toml_edit = "0.25"
+lazyjava-toml-edit-derive-macro = { path = "../lazyjava-toml-edit-derive-macro", version = "0.1.0" }

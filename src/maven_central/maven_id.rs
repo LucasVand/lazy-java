@@ -1,7 +1,7 @@
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
-use toml_edit_derive::TomlEdit;
+use lazyjava_toml_edit_derive::TomlEdit;
 
 #[derive(Debug, Clone, Copy, Hash, PartialEq, Eq, PartialOrd, Ord)]
 pub struct MavenId<'a> {

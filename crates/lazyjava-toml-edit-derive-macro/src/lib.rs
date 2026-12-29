@@ -1,3 +1,7 @@
+// Derived from `toml-edit-derive-macro` 0.1.0 by Luca Iachini
+// (https://github.com/luca-iachini/toml-edit-derive), licensed under
+// MIT OR Apache-2.0. See LICENSE-MIT and LICENSE-APACHE. Modified for lazy-java.
+
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
 use quote::{format_ident, quote};
@@ -146,22 +150,22 @@ fn expand_struct(input: DeriveInput) -> syn::Result<TokenStream2> {
 
     let into_item_body = if tomledit_attrs.inline {
         quote! {
-            let mut __t = ::toml_edit_derive::Table::new();
+            let mut __t = ::lazyjava_toml_edit_derive::Table::new();
             #(#into_item_stmts)*
-            ::toml_edit_derive::inline_item(__t.into_iter().map(|(__k, __v)| (::std::string::ToString::to_string(&__k), __v)))
+            ::lazyjava_toml_edit_derive::inline_item(__t.into_iter().map(|(__k, __v)| (::std::string::ToString::to_string(&__k), __v)))
         }
     } else {
         quote! {
-            let mut __t = ::toml_edit_derive::Table::new();
+            let mut __t = ::lazyjava_toml_edit_derive::Table::new();
             #(#into_item_stmts)*
-            ::toml_edit_derive::Item::Table(__t)
+            ::lazyjava_toml_edit_derive::Item::Table(__t)
         }
     };
 
     let empty_item_fn = if tomledit_attrs.inline {
         quote! {
-            fn empty_item() -> ::toml_edit_derive::Item {
-                ::toml_edit_derive::inline_item(::std::vec::Vec::<(String, ::toml_edit_derive::Item)>::new())
+            fn empty_item() -> ::lazyjava_toml_edit_derive::Item {
+                ::lazyjava_toml_edit_derive::inline_item(::std::vec::Vec::<(String, ::lazyjava_toml_edit_derive::Item)>::new())
             }
         }
     } else {
@@ -171,12 +175,12 @@ fn expand_struct(input: DeriveInput) -> syn::Result<TokenStream2> {
     Ok(quote! {
         #[derive(Debug, Clone)]
         #vis struct #edit_name {
-            pub doc: ::toml_edit_derive::DocumentMut,
+            pub doc: ::lazyjava_toml_edit_derive::DocumentMut,
         }
 
         impl #edit_name {
-            pub fn parse(s: &str) -> Result<Self, ::toml_edit_derive::TomlError> {
-                let doc = s.parse::<::toml_edit_derive::DocumentMut>()?;
+            pub fn parse(s: &str) -> Result<Self, ::lazyjava_toml_edit_derive::TomlError> {
+                let doc = s.parse::<::lazyjava_toml_edit_derive::DocumentMut>()?;
                 Ok(Self { doc })
             }
 
@@ -188,7 +192,7 @@ fn expand_struct(input: DeriveInput) -> syn::Result<TokenStream2> {
         }
 
         impl std::str::FromStr for #edit_name {
-            type Err = ::toml_edit_derive::TomlError;
+            type Err = ::lazyjava_toml_edit_derive::TomlError;
             fn from_str(s: &str) -> Result<Self, Self::Err> {
                 Self::parse(s)
             }
@@ -196,17 +200,17 @@ fn expand_struct(input: DeriveInput) -> syn::Result<TokenStream2> {
 
         #proxy_structs
 
-        impl ::toml_edit_derive::TomlEditable for #struct_name {
+        impl ::lazyjava_toml_edit_derive::TomlEditable for #struct_name {
             type View<'a> = #ref_name<'a>;
             type Mut<'a> = #mut_name<'a>;
 
-            fn from_table_like(table: &dyn ::toml_edit_derive::TableLike) -> Option<#ref_name<'_>> {
+            fn from_table_like(table: &dyn ::lazyjava_toml_edit_derive::TableLike) -> Option<#ref_name<'_>> {
                 Some(#ref_name { table })
             }
-            fn from_table_like_mut(table: &mut dyn ::toml_edit_derive::TableLike) -> Option<#mut_name<'_>> {
+            fn from_table_like_mut(table: &mut dyn ::lazyjava_toml_edit_derive::TableLike) -> Option<#mut_name<'_>> {
                 Some(#mut_name { table })
             }
-            fn into_item(self) -> ::toml_edit_derive::Item {
+            fn into_item(self) -> ::lazyjava_toml_edit_derive::Item {
                 #into_item_body
             }
             #empty_item_fn
@@ -245,12 +249,12 @@ fn expand_unit_enum(
         to_arms.push(quote! { #enum_name::#vname => #key, });
     }
     Ok(quote! {
-        impl ::toml_edit_derive::TomlEditValue for #enum_name {
-            fn from_value(v: &::toml_edit_derive::Value) -> Option<#enum_name> {
+        impl ::lazyjava_toml_edit_derive::TomlEditValue for #enum_name {
+            fn from_value(v: &::lazyjava_toml_edit_derive::Value) -> Option<#enum_name> {
                 v.as_str().and_then(|s| match s { #(#from_arms)* _ => None, })
             }
-            fn into_value(self) -> ::toml_edit_derive::Value {
-                ::toml_edit_derive::Value::from(match self { #(#to_arms)* })
+            fn into_value(self) -> ::lazyjava_toml_edit_derive::Value {
+                ::lazyjava_toml_edit_derive::Value::from(match self { #(#to_arms)* })
             }
         }
     })
@@ -352,13 +356,13 @@ fn expand_struct_enum(
             ref_from_arms.push(quote! { Some(#vkey) => #ref_name::#vname, });
             into_arms.push(quote! {
                 #struct_name::#vname => {
-                    __t.insert(#tag_key, ::toml_edit_derive::Item::Value(::toml_edit_derive::Value::from(#vkey)));
+                    __t.insert(#tag_key, ::lazyjava_toml_edit_derive::Item::Value(::lazyjava_toml_edit_derive::Value::from(#vkey)));
                 }
             });
             let tag_set = set_kv(
                 &quote!(self.table),
                 tag_key,
-                &quote!(::toml_edit_derive::Item::Value(::toml_edit_derive::Value::from(#vkey))),
+                &quote!(::lazyjava_toml_edit_derive::Item::Value(::lazyjava_toml_edit_derive::Value::from(#vkey))),
             );
             mut_methods.push(quote! { pub fn #method_ident(self) { #tag_set } });
             let is_fn = format_ident!("is_{}", method_name);
@@ -381,14 +385,14 @@ fn expand_struct_enum(
             ref_from_arms.push(quote! { Some(#vkey) => #ref_name::#vname(#var_ref { table }), });
             into_arms.push(quote! {
                 #struct_name::#vname { #(#field_names,)* } => {
-                    __t.insert(#tag_key, ::toml_edit_derive::Item::Value(::toml_edit_derive::Value::from(#vkey)));
+                    __t.insert(#tag_key, ::lazyjava_toml_edit_derive::Item::Value(::lazyjava_toml_edit_derive::Value::from(#vkey)));
                     #(#into_stmts)*
                 }
             });
             let tag_set = set_kv(
                 &quote!(self.table),
                 tag_key,
-                &quote!(::toml_edit_derive::Item::Value(::toml_edit_derive::Value::from(#vkey))),
+                &quote!(::lazyjava_toml_edit_derive::Item::Value(::lazyjava_toml_edit_derive::Value::from(#vkey))),
             );
             mut_methods.push(quote! {
                 pub fn #method_ident(self) -> #var_mut<'a> {
@@ -432,7 +436,7 @@ fn expand_struct_enum(
         }
 
         #vis struct #mut_name<'a> {
-            pub table: &'a mut dyn ::toml_edit_derive::TableLike,
+            pub table: &'a mut dyn ::lazyjava_toml_edit_derive::TableLike,
         }
 
         impl<'a> #mut_name<'a> {
@@ -447,17 +451,17 @@ fn expand_struct_enum(
 
         #[derive(Debug, Clone)]
         #vis struct #edit_name {
-            pub doc: ::toml_edit_derive::DocumentMut,
+            pub doc: ::lazyjava_toml_edit_derive::DocumentMut,
         }
 
         impl #edit_name {
-            pub fn parse(s: &str) -> Result<Self, ::toml_edit_derive::TomlError> {
-                let doc = s.parse::<::toml_edit_derive::DocumentMut>()?;
+            pub fn parse(s: &str) -> Result<Self, ::lazyjava_toml_edit_derive::TomlError> {
+                let doc = s.parse::<::lazyjava_toml_edit_derive::DocumentMut>()?;
                 Ok(Self { doc })
             }
             pub fn to_toml_string(&self) -> String { self.doc.to_string() }
             pub fn view(&self) -> #ref_name<'_> {
-                <#struct_name as ::toml_edit_derive::TomlEditable>::from_item(self.doc.as_item())
+                <#struct_name as ::lazyjava_toml_edit_derive::TomlEditable>::from_item(self.doc.as_item())
                     .unwrap_or(#ref_name::Unknown)
             }
             pub fn as_mut_ref(&mut self) -> Option<#mut_name<'_>> {
@@ -467,25 +471,25 @@ fn expand_struct_enum(
         }
 
         impl std::str::FromStr for #edit_name {
-            type Err = ::toml_edit_derive::TomlError;
+            type Err = ::lazyjava_toml_edit_derive::TomlError;
             fn from_str(s: &str) -> Result<Self, Self::Err> { Self::parse(s) }
         }
 
-        impl ::toml_edit_derive::TomlEditable for #struct_name {
+        impl ::lazyjava_toml_edit_derive::TomlEditable for #struct_name {
             type View<'a> = #ref_name<'a>;
             type Mut<'a> = #mut_name<'a>;
-            fn from_table_like(table: &dyn ::toml_edit_derive::TableLike) -> Option<#ref_name<'_>> {
+            fn from_table_like(table: &dyn ::lazyjava_toml_edit_derive::TableLike) -> Option<#ref_name<'_>> {
                 Some(match table.get(#tag_key).and_then(|i| i.as_value()).and_then(|v| v.as_str()) {
                     #(#ref_from_arms)*
                     _ => #ref_name::Unknown,
                 })
             }
-            fn from_table_like_mut(table: &mut dyn ::toml_edit_derive::TableLike) -> Option<#mut_name<'_>> {
+            fn from_table_like_mut(table: &mut dyn ::lazyjava_toml_edit_derive::TableLike) -> Option<#mut_name<'_>> {
                 Some(#mut_name { table })
             }
-            fn into_item(self) -> ::toml_edit_derive::Item {
-                ::toml_edit_derive::Item::Table({
-                    let mut __t = ::toml_edit_derive::Table::new();
+            fn into_item(self) -> ::lazyjava_toml_edit_derive::Item {
+                ::lazyjava_toml_edit_derive::Item::Table({
+                    let mut __t = ::lazyjava_toml_edit_derive::Table::new();
                     match self { #(#into_arms)* }
                     __t
                 })
@@ -501,7 +505,7 @@ fn gen_view_struct(vis: &Visibility, name: &Ident, reads: &[TokenStream2]) -> To
     quote! {
         #[derive(Clone, Copy)]
         #vis struct #name<'a> {
-            pub table: &'a dyn ::toml_edit_derive::TableLike,
+            pub table: &'a dyn ::lazyjava_toml_edit_derive::TableLike,
         }
         impl<'a> #name<'a> { #(#reads)* }
         impl ::core::fmt::Debug for #name<'_> {
@@ -520,7 +524,7 @@ fn gen_mut_struct(
 ) -> TokenStream2 {
     quote! {
         #vis struct #name<'a> {
-            pub table: &'a mut dyn ::toml_edit_derive::TableLike,
+            pub table: &'a mut dyn ::lazyjava_toml_edit_derive::TableLike,
         }
         impl<'a> #name<'a> { #(#reads)* #(#writes)* }
         impl ::core::fmt::Debug for #name<'_> {
@@ -550,8 +554,8 @@ fn unwrap_option(ty: &Type) -> &Type {
 fn field_read(src: &TokenStream2, fkey: &str, fname: &Ident, ty: &Type) -> TokenStream2 {
     let inner = unwrap_option(ty);
     quote! {
-        pub fn #fname(&self) -> Option<<#inner as ::toml_edit_derive::TomlEditable>::View<'_>> {
-            #src.get(#fkey).and_then(|item| <#inner as ::toml_edit_derive::TomlEditable>::from_item(item))
+        pub fn #fname(&self) -> Option<<#inner as ::lazyjava_toml_edit_derive::TomlEditable>::View<'_>> {
+            #src.get(#fkey).and_then(|item| <#inner as ::lazyjava_toml_edit_derive::TomlEditable>::from_item(item))
         }
     }
 }
@@ -564,8 +568,8 @@ fn field_write_or_entry(
 ) -> TokenStream2 {
     let inner = unwrap_option(ty);
     quote! {
-        pub fn #fname_mut(&mut self) -> ::toml_edit_derive::FieldEntry<'_, #inner> {
-            ::toml_edit_derive::FieldEntry::new(#entry_src, #fkey)
+        pub fn #fname_mut(&mut self) -> ::lazyjava_toml_edit_derive::FieldEntry<'_, #inner> {
+            ::lazyjava_toml_edit_derive::FieldEntry::new(#entry_src, #fkey)
         }
     }
 }
@@ -586,11 +590,11 @@ fn gen_into_stmt(fkey: &str, val: &TokenStream2, ty: &Type) -> TokenStream2 {
     if let Some(inner) = single_generic_arg(ty, "Option") {
         quote! {
             if let Some(__v) = #val {
-                __t.insert(#fkey, <#inner as ::toml_edit_derive::TomlEditable>::into_item(__v));
+                __t.insert(#fkey, <#inner as ::lazyjava_toml_edit_derive::TomlEditable>::into_item(__v));
             }
         }
     } else {
-        quote! { __t.insert(#fkey, <#ty as ::toml_edit_derive::TomlEditable>::into_item(#val)); }
+        quote! { __t.insert(#fkey, <#ty as ::lazyjava_toml_edit_derive::TomlEditable>::into_item(#val)); }
     }
 }
 
@@ -600,20 +604,20 @@ fn flatten_read(tl_opt: &TokenStream2, fname: &Ident, ty: &Type) -> TokenStream2
         "TomlEdit: #[serde(flatten)] on `{field_name}` requires a struct type that derives TomlEdit, not a value type"
     );
     quote! {
-        pub fn #fname(&self) -> Option<<#ty as ::toml_edit_derive::TomlEditable>::View<'_>> {
+        pub fn #fname(&self) -> Option<<#ty as ::lazyjava_toml_edit_derive::TomlEditable>::View<'_>> {
             const _: () = ::core::assert!(
-                !<#ty as ::toml_edit_derive::TomlEditable>::IS_VALUE_TYPE,
+                !<#ty as ::lazyjava_toml_edit_derive::TomlEditable>::IS_VALUE_TYPE,
                 #err,
             );
-            #tl_opt.and_then(|__t| <#ty as ::toml_edit_derive::TomlEditable>::from_table_like(__t))
+            #tl_opt.and_then(|__t| <#ty as ::lazyjava_toml_edit_derive::TomlEditable>::from_table_like(__t))
         }
     }
 }
 
 fn flatten_mut(tl_opt: &TokenStream2, fname_mut: &Ident, ty: &Type) -> TokenStream2 {
     quote! {
-        pub fn #fname_mut(&mut self) -> Option<<#ty as ::toml_edit_derive::TomlEditable>::Mut<'_>> {
-            #tl_opt.and_then(|__t| <#ty as ::toml_edit_derive::TomlEditable>::from_table_like_mut(__t))
+        pub fn #fname_mut(&mut self) -> Option<<#ty as ::lazyjava_toml_edit_derive::TomlEditable>::Mut<'_>> {
+            #tl_opt.and_then(|__t| <#ty as ::lazyjava_toml_edit_derive::TomlEditable>::from_table_like_mut(__t))
         }
     }
 }
@@ -623,11 +627,11 @@ fn flatten_into(val: &TokenStream2, ty: &Type) -> TokenStream2 {
                the field must be a struct with #[derive(TomlEdit)]";
     quote! {
         const _: () = ::core::assert!(
-            !<#ty as ::toml_edit_derive::TomlEditable>::IS_VALUE_TYPE,
+            !<#ty as ::lazyjava_toml_edit_derive::TomlEditable>::IS_VALUE_TYPE,
             #err,
         );
-        if let ::toml_edit_derive::Item::Table(__ft) =
-            <#ty as ::toml_edit_derive::TomlEditable>::into_item(#val)
+        if let ::lazyjava_toml_edit_derive::Item::Table(__ft) =
+            <#ty as ::lazyjava_toml_edit_derive::TomlEditable>::into_item(#val)
         {
             for (__k, __v) in __ft {
                 __t.insert(&__k, __v);
