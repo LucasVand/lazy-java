@@ -1,0 +1,19 @@
+[package]
+name = "lazyjava-toml-edit-derive-macro"
+version = "0.1.0"
+edition = "2024"
+
+authors = ["Luca Iachini", "lucasvanderwielen@icloud.com"]
+description = "Procedural macro implementation for lazyjava-toml-edit-derive (modified fork of toml-edit-derive)"
+repository = "https://github.com/LucasVand/lazy-java"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["toml", "toml_edit", "derive", "proc-macro", "macro"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"

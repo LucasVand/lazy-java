@@ -109,9 +109,7 @@ fn build_fat_jar_inner(
             let entry =
                 entry.map_err(|e| IOError::new("reading library entry", lib_dir, e.into()))?;
             let path = entry.path();
-            if path.extension().is_some_and(|e| e == "jar")
-                && bundle.contains(path)
-            {
+            if path.extension().is_some_and(|e| e == "jar") && bundle.contains(path) {
                 extract_jar(path, temp)?;
             }
         }

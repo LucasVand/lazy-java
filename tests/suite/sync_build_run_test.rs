@@ -1,6 +1,6 @@
 use predicates::prelude::{PredicateBooleanExt, predicate};
 
-use crate::support::{lazy_java, Project};
+use crate::support::{Project, lazy_java};
 
 #[test]
 fn sync_build_run_with_maven_dependency() -> Result<(), Box<dyn std::error::Error>> {

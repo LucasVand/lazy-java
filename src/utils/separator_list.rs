@@ -73,11 +73,7 @@ mod tests {
 
     #[test]
     fn joins_with_separator() {
-        let list = SeparatorList::new(';')
-            .add("a")
-            .add("b")
-            .add("c")
-            .build();
+        let list = SeparatorList::new(';').add("a").add("b").add("c").build();
         assert_eq!(list, "a;b;c");
     }
 

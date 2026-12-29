@@ -1,4 +1,4 @@
-use crate::support::{lazy_java, sanitize_toml, Project};
+use crate::support::{Project, lazy_java, sanitize_toml};
 
 #[test]
 fn remove_dependency_cleans_config_and_lock() -> Result<(), Box<dyn std::error::Error>> {
@@ -19,10 +19,8 @@ fn remove_dependency_cleans_config_and_lock() -> Result<(), Box<dyn std::error::
     let toml_after_add = std::fs::read_to_string(dest.join("lazy-java.toml"))?;
     insta::assert_snapshot!("add_dependency_config", toml_after_add);
 
-    let lock_after_add = sanitize_toml(
-        &std::fs::read_to_string(dest.join("lazy-java.lock"))?,
-        dest,
-    );
+    let lock_after_add =
+        sanitize_toml(&std::fs::read_to_string(dest.join("lazy-java.lock"))?, dest);
     insta::assert_snapshot!("add_dependency_lock", lock_after_add);
 
     // Remove commons-lang3
@@ -38,10 +36,8 @@ fn remove_dependency_cleans_config_and_lock() -> Result<(), Box<dyn std::error::
     let toml_after_remove = std::fs::read_to_string(dest.join("lazy-java.toml"))?;
     insta::assert_snapshot!("remove_dependency_config", toml_after_remove);
 
-    let lock_after_remove = sanitize_toml(
-        &std::fs::read_to_string(dest.join("lazy-java.lock"))?,
-        dest,
-    );
+    let lock_after_remove =
+        sanitize_toml(&std::fs::read_to_string(dest.join("lazy-java.lock"))?, dest);
     insta::assert_snapshot!("remove_dependency_lock", lock_after_remove);
 
     Ok(())

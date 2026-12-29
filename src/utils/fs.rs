@@ -1,8 +1,7 @@
 #![allow(clippy::disallowed_methods)]
 
 use std::{
-    fs as std_fs,
-    io,
+    fs as std_fs, io,
     path::{Path, PathBuf},
 };
 
@@ -50,7 +49,11 @@ pub fn create_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
 pub fn remove_file<P: AsRef<Path>>(path: P) -> io::Result<()> {
     let path = path.as_ref();
     if GlobalContext::is_dry_run() {
-        println!("{}: would remove file {}", "dry-run".red().bold(), path.display());
+        println!(
+            "{}: would remove file {}",
+            "dry-run".red().bold(),
+            path.display()
+        );
         return Ok(());
     }
     std_fs::remove_file(path)

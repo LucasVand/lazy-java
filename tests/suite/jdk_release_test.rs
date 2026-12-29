@@ -1,4 +1,4 @@
-use crate::support::{lazy_java, Project};
+use crate::support::{Project, lazy_java};
 
 #[test]
 fn release_version_flows_to_settings_classpath_and_metadata()

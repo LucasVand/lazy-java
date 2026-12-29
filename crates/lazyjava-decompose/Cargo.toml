@@ -1,0 +1,18 @@
+[package]
+name = "lazyjava-decompose"
+version = "0.1.0"
+edition = "2024"
+
+authors = ["lucasvanderwielen@icloud.com"]
+description = "Proc-macro for deriving partial copies of structs by including or excluding fields"
+repository = "https://github.com/LucasVand/lazy-java"
+license = "MIT"
+keywords = ["macro", "derive", "proc-macro", "struct", "decompose"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"

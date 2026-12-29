@@ -4,7 +4,7 @@ use std::{
 };
 
 use colored::Colorize;
-use decompose::decompose;
+use lazyjava_decompose::decompose;
 
 use crate::{
     SRC_FOLDER, TARGET_FOLDER,

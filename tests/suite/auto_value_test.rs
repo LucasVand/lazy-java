@@ -1,6 +1,6 @@
 use predicates::prelude::predicate;
 
-use crate::support::{lazy_java, Project};
+use crate::support::{Project, lazy_java};
 
 #[test]
 fn auto_value_generates_code_and_runs() -> Result<(), Box<dyn std::error::Error>> {
