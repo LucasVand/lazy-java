@@ -19,7 +19,7 @@ Simple and Intuitive Java build tool — a Cargo-like experience for Java. Compi
 
 ## Installation
 
-### From crates.io (recommended once published)
+### From crates.io
 
 ```sh
 cargo install lazy-java
@@ -181,41 +181,6 @@ my-annot = { path = "./lib/myannot.jar" }
 - **File locking:** Prevents concurrent `lazy-java` commands from corrupting `target/`.
 - **LSP/Eclipse:** `lazy-java build classpath` (and automatic sync on config change) maintains `.classpath` for JDTLS/Eclipse project imports.
 - **Jar packaging:** `lazy-java build jar` zips `target/bin` (and optionally `target/lib` for `--fat`) with a `Main-Class` manifest entry.
-
-## Project Structure
-
-```
-my-app/
-├── lazy-java.toml      # project config + dependencies
-├── lazy-java.lock      # resolved exact versions (commit this)
-├── pom.xml             # marker + generated POM (for IDEs/Maven)
-├── src/
-│   └── Main.java
-└── target/
-    ├── bin/            # compiled classes + copied resources
-    ├── lib/            # dependency JARs
-    └── .lazy-java-build # incremental build metadata
-```
-
-## CI & Publishing
-
-This repo publishes to [crates.io](https://crates.io/crates/lazy-java) on version tags via OIDC trusted publishing:
-
-- Workflow: `.github/workflows/deploy.yml` — triggers on `push.tags: ["v*"]` and runs `cargo publish` with `rust-lang/crates-io-auth-action`.
-- Required `Cargo.toml` metadata (`authors`, `description`, `repository`, `license`, `keywords`) is already configured.
-- To cut a release: `git tag v0.1.1 && git push origin v0.1.1` (ensure Trusted Publishing is linked on crates.io first).
-
-Other workflows: `build` (clippy + build), `test` (matrix: ubuntu/macos/windows + JDK 25), `spell-check` (codespell).
-
-## Contributing
-
-```sh
-cargo test          # all tests (needs JDK)
-cargo clippy --all-targets -- -A clippy::all -D clippy::disallowed_methods -D clippy::disallowed_types
-cargo build
-```
-
-Please run `cargo test` and `codespell --toml codespell.toml src tests` before opening a PR. E2E tests use fixtures in `tests/fixtures/` and shared helpers in `tests/support/mod.rs`.
 
 ## License
 
