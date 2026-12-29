@@ -7,7 +7,7 @@ use crate::{
 use std::{collections::HashMap, ffi::OsStr, path::PathBuf};
 
 use serde::{Deserialize, Serialize};
-use toml_edit_derive::TomlEdit;
+use lazyjava_toml_edit_derive::TomlEdit;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TomlEdit)]
 #[serde(deny_unknown_fields)]

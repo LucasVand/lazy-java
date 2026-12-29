@@ -453,15 +453,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "decompose"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn",
-]
-
-[[package]]
 name = "deflate64"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1193,13 +1184,14 @@ dependencies = [
  "assert_cmd",
  "clap",
  "colored",
- "decompose",
  "env_logger",
  "filetime",
  "fs_extra",
  "globset",
  "inquire",
  "insta",
+ "lazyjava-decompose",
+ "lazyjava-toml-edit-derive",
  "log",
  "maven-version-rs",
  "parking_lot",
@@ -1214,10 +1206,35 @@ dependencies = [
  "thiserror",
  "tokio",
  "toml",
- "toml-edit-derive",
  "toml_edit",
  "walkdir",
  "zip",
+]
+
+[[package]]
+name = "lazyjava-decompose"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "lazyjava-toml-edit-derive"
+version = "0.1.0"
+dependencies = [
+ "lazyjava-toml-edit-derive-macro",
+ "toml_edit",
+]
+
+[[package]]
+name = "lazyjava-toml-edit-derive-macro"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
 ]
 
 [[package]]
@@ -2287,23 +2304,6 @@ dependencies = [
  "toml_parser",
  "toml_writer",
  "winnow",
-]
-
-[[package]]
-name = "toml-edit-derive"
-version = "0.1.0"
-dependencies = [
- "toml-edit-derive-macro",
- "toml_edit",
-]
-
-[[package]]
-name = "toml-edit-derive-macro"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn",
 ]
 
 [[package]]

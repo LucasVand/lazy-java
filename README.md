@@ -182,6 +182,10 @@ my-annot = { path = "./lib/myannot.jar" }
 - **LSP/Eclipse:** `lazy-java build classpath` (and automatic sync on config change) maintains `.classpath` for JDTLS/Eclipse project imports.
 - **Jar packaging:** `lazy-java build jar` zips `target/bin` (and optionally `target/lib` for `--fat`) with a `Main-Class` manifest entry.
 
+## Credits
+
+- `crates/lazyjava-toml-edit-derive` and `crates/lazyjava-toml-edit-derive-macro` are modified forks of [`toml-edit-derive`](https://github.com/luca-iachini/toml-edit-derive) by Luca Iachini, licensed under MIT OR Apache-2.0.
+
 ## License
 
 MIT — see `Cargo.toml` (`license = "MIT"`). Repository: https://github.com/LucasVand/lazy-java

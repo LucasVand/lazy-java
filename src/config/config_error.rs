@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use thiserror::Error;
-use toml_edit_derive::TomlError;
+use lazyjava_toml_edit_derive::TomlError;
 
 use crate::{
     lock_file::LockFileError,

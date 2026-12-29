@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use strum::{AsRefStr, EnumString};
-use toml_edit_derive::TomlEdit;
+use lazyjava_toml_edit_derive::TomlEdit;
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(rename = "project")]
