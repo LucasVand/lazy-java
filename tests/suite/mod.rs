@@ -6,6 +6,7 @@ mod create_test;
 mod dependency_scopes_test;
 mod dry_run_test;
 mod exclude_files_test;
+mod fqn_reference_test;
 mod generate_pom_test;
 mod group44_test;
 mod import_pom_test;

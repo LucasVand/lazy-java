@@ -53,6 +53,8 @@ impl Graph {
                     path_list.push(path.to_path_buf());
                 }
             }
+            path_list.sort();
+            path_list.dedup();
             all_dependencies.insert(file.path.to_path_buf(), path_list);
         }
         for (path, deps) in all_dependencies.iter() {

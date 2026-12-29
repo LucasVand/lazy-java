@@ -48,6 +48,8 @@ pub fn create_maven_url(group: &str, artifact: &str) -> String {
 
 pub static IMPORT_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\s*import\s*(?<static>static)?\s*(?<import>\S+);").unwrap());
+pub static FQN_REGEX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"[a-z][a-z0-9_]*(?:\.[a-zA-Z_$][a-zA-Z0-9_$]*)+").unwrap());
 pub static PACKAGE_REGEX: LazyLock<Regex> = LazyLock::new(|| {
     RegexBuilder::new(r"^\s*package\s*(?<package>.*);")
         .unicode(true)
